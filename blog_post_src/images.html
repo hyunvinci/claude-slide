@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO 블로그 이미지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 블로그 본문 이미지 원본: 1200×675 이미지 3장. render.py 가 blog_post/02.png, 04.png, 06.png 로 저장한다. */
+  :root {
+    --navy: #1F3A5F;
+    --navy-mid: #4A6587;
+    --navy-soft: #EEF2F7;
+    --sky: #A9C6EC;
+    --white: #FFFFFF;
+    --ink: #1A1F2B;
+    --muted: #6B7686;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #D9DEE5;
+    font-family: "Pretendard", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0;
+  }
+
+  .img {
+    position: relative;
+    width: 1200px; height: 675px; flex: none;
+    padding: 72px 88px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .img.navy { background: var(--navy); color: var(--white); }
+  .img.soft { background: var(--navy-soft); }
+
+  .brand { position: absolute; left: 88px; bottom: 52px; font-size: 20px; font-weight: 700; letter-spacing: .04em; color: var(--navy); }
+  .navy .brand { color: var(--sky); }
+
+  .icon { width: 72px; height: 72px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  h2 { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .navy h2 { color: var(--white); }
+
+  /* 02 숫자 두 개 */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+  .stat { background: var(--navy-soft); border-radius: 28px; padding: 36px 40px; }
+  .stat .icon { width: 56px; height: 56px; color: var(--navy-mid); }
+  .stat .v { font-size: 132px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--navy); margin-top: 16px; }
+  .stat .v small { font-size: .45em; letter-spacing: -0.02em; }
+  .stat .k { font-size: 26px; font-weight: 600; margin-top: 16px; line-height: 1.4; }
+  .stat .s { font-size: 18px; color: var(--muted); margin-top: 6px; }
+
+  /* 04 라인업 */
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+  .item { background: var(--white); border-radius: 28px; padding: 40px 36px; }
+  .item .icon { color: var(--navy); }
+  .item .k { font-size: 22px; font-weight: 700; color: var(--navy-mid); margin-top: 28px; }
+  .item .v { font-size: 48px; font-weight: 800; letter-spacing: -0.025em; margin-top: 4px; }
+
+  /* 06 출시 */
+  .launch { flex-direction: row; align-items: center; gap: 72px; }
+  .launch .icon { width: 120px; height: 120px; color: var(--sky); }
+  .launch .v { font-size: 260px; font-weight: 800; line-height: .9; letter-spacing: -0.05em; }
+  .launch .v small { font-size: .42em; letter-spacing: -0.02em; }
+  .launch .copy { font-size: 48px; font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
+  .launch .copy span { display: block; font-size: 24px; font-weight: 500; color: var(--sky); margin-top: 16px; letter-spacing: 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-trend" viewBox="0 0 48 48"><path d="M6 40h36"/><path d="M8 32l10-10 8 6 14-16"/><path d="M32 12h8v8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 8v-8H8z"/><path d="M17 21l5 5 9-9"/></symbol>
+    <symbol id="i-sticker" viewBox="0 0 48 48"><path d="M10 8h28v18L26 40H10z"/><path d="M38 26H26v14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><path d="M10 18h28l-2 22H12z"/><path d="M17 18v-4a7 7 0 0 1 14 0v4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 48 48"><circle cx="16" cy="14" r="7"/><path d="M21 19l4 4"/><rect x="22" y="22" width="16" height="18" rx="4" transform="rotate(-8 30 31)"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 6v8M32 6v8"/><path d="M17 29l5 5 9-9"/></symbol>
+  </defs>
+</svg>
+
+<!-- 02.png 숫자로 보는 친환경 굿즈 -->
+<section class="img" data-out="02">
+  <h2>숫자로 보는 친환경 굿즈</h2>
+  <div class="stats">
+    <div class="stat">
+      <svg class="icon"><use href="#i-trend"/></svg>
+      <div class="v">+42<small>%</small></div>
+      <div class="k">친환경 굿즈 시장 성장</div>
+      <div class="s">카테고리 · 전년 대비</div>
+    </div>
+    <div class="stat">
+      <svg class="icon"><use href="#i-chat"/></svg>
+      <div class="v">68<small>%</small></div>
+      <div class="k">"친환경 라인이 있다면 우선 구매"</div>
+      <div class="s">펀코딩굿즈 SNS 설문 응답자 중</div>
+    </div>
+  </div>
+  <div class="brand">ECO by 펀코딩굿즈</div>
+</section>
+
+<!-- 04.png 1차 라인업 -->
+<section class="img soft" data-out="04">
+  <h2>1차 라인업 — 소재부터 친환경</h2>
+  <div class="items">
+    <div class="item"><svg class="icon"><use href="#i-sticker"/></svg><div class="k">재생 종이</div><div class="v">스티커</div></div>
+    <div class="item"><svg class="icon"><use href="#i-bag"/></svg><div class="k">유기농 면</div><div class="v">에코백</div></div>
+    <div class="item"><svg class="icon"><use href="#i-key"/></svg><div class="k">옥수수 전분</div><div class="v">키링</div></div>
+  </div>
+  <div class="brand">ECO by 펀코딩굿즈</div>
+</section>
+
+<!-- 06.png 7월 출시 -->
+<section class="img navy launch" data-out="06">
+  <svg class="icon"><use href="#i-cal"/></svg>
+  <div class="v">7<small>월</small></div>
+  <p class="copy">여름 시즌과 함께<br>찾아갑니다<span>ECO by 펀코딩굿즈 출시</span></p>
+  <div class="brand">ECO by 펀코딩굿즈</div>
+</section>
+
+</body>
+</html>

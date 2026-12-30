@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO 카드뉴스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 인스타그램 카드뉴스 원본: 1080×1080 카드 7장. render.py 가 한 장씩 PNG 로 저장한다. */
+  :root {
+    --navy: #1F3A5F;
+    --navy-mid: #4A6587;
+    --navy-soft: #EEF2F7;
+    --sky: #A9C6EC;
+    --white: #FFFFFF;
+    --ink: #1A1F2B;
+    --muted: #6B7686;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #D9DEE5;
+    font-family: "Pretendard", sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 40px 0;
+  }
+
+  .card {
+    position: relative;
+    width: 1080px; height: 1080px; flex: none;
+    padding: 96px;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--white);
+    overflow: hidden;
+  }
+  .card.navy { background: var(--navy); color: var(--white); }
+  .card.soft { background: var(--navy-soft); }
+
+  .top, .bottom { position: absolute; left: 96px; right: 96px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 700; letter-spacing: .04em; }
+  .top { top: 80px; }
+  .bottom { bottom: 80px; }
+  .brand { color: var(--navy); }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .navy .brand { color: var(--white); }
+  .navy .num { color: var(--sky); }
+
+  .tag { display: inline-block; align-self: flex-start; font-size: 28px; font-weight: 700; color: var(--navy); background: var(--navy-soft); padding: 10px 24px; border-radius: 999px; margin-bottom: 40px; }
+  .navy .tag { color: var(--navy); background: var(--sky); }
+  .soft .tag { background: var(--white); }
+
+  .icon { width: 120px; height: 120px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .icon.lg { width: 160px; height: 160px; }
+
+  .huge { font-size: 300px; font-weight: 800; line-height: .9; letter-spacing: -0.05em; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .huge small { font-size: .45em; letter-spacing: -0.02em; }
+  .navy .huge { color: var(--white); }
+  .copy { font-size: 56px; font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; margin-top: 40px; }
+  .sub { font-size: 30px; line-height: 1.5; color: var(--muted); margin-top: 24px; }
+  .navy .sub { color: var(--sky); }
+
+  /* 01 후킹 */
+  .hook .icon { color: var(--sky); margin-bottom: 48px; }
+  .hook h1 { font-size: 112px; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; }
+  .hook h1 em { font-style: normal; color: var(--sky); }
+  .hook .swipe { position: absolute; right: 96px; bottom: 80px; font-size: 30px; font-weight: 700; color: var(--sky); }
+
+  /* 02·03 숫자 카드 */
+  .stat .icon { color: var(--navy-mid); margin-bottom: 32px; }
+  .navy.stat .icon { color: var(--sky); }
+
+  /* 04 브랜드 */
+  .reveal { align-items: flex-start; }
+  .reveal .icon { color: var(--navy); margin-bottom: 40px; }
+  .reveal h2 { font-size: 150px; font-weight: 800; line-height: 1.02; letter-spacing: -0.045em; color: var(--navy); }
+  .reveal h2 span { display: block; font-size: 72px; letter-spacing: -0.02em; color: var(--navy-mid); }
+
+  /* 05 라인업 */
+  .lineup h2 { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .items { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
+  .item { display: flex; align-items: center; gap: 40px; background: var(--white); border-radius: 32px; padding: 32px 40px; }
+  .item .icon { width: 96px; height: 96px; color: var(--navy); flex: none; }
+  .item .k { font-size: 26px; font-weight: 700; color: var(--navy-mid); }
+  .item .v { font-size: 52px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); margin-top: 4px; }
+
+  /* 06 출시 */
+  .launch .icon { color: var(--sky); margin-bottom: 24px; }
+
+  /* 07 요약 */
+  .recap h2 { font-size: 72px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); }
+  .rows { margin-top: 48px; border-top: 3px solid var(--navy); }
+  .row { display: flex; align-items: baseline; gap: 48px; padding: 36px 0; border-bottom: 2px solid #DCE2EA; }
+  .row .v { width: 320px; flex: none; font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: var(--navy); line-height: 1; }
+  .row .k { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+  .recap .end { margin-top: 48px; font-size: 44px; font-weight: 800; color: var(--navy); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M10 38c0-16 10-28 30-30 0 20-10 30-26 30"/><path d="M10 38c6-8 12-14 20-20"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 48 48"><path d="M6 40h36"/><path d="M8 32l10-10 8 6 14-16"/><path d="M32 12h8v8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48"><path d="M8 10h32v22H20l-8 8v-8H8z"/><path d="M17 21l5 5 9-9"/></symbol>
+    <symbol id="i-sticker" viewBox="0 0 48 48"><path d="M10 8h28v18L26 40H10z"/><path d="M38 26H26v14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><path d="M10 18h28l-2 22H12z"/><path d="M17 18v-4a7 7 0 0 1 14 0v4"/></symbol>
+    <symbol id="i-key" viewBox="0 0 48 48"><circle cx="16" cy="14" r="7"/><path d="M21 19l4 4"/><rect x="22" y="22" width="16" height="18" rx="4" transform="rotate(-8 30 31)"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 6v8M32 6v8"/><path d="M17 29l5 5 9-9"/></symbol>
+  </defs>
+</svg>
+
+<!-- 01 후킹 -->
+<section class="card navy hook">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">01 / 07</span></div>
+  <svg class="icon lg"><use href="#i-leaf"/></svg>
+  <h1>친환경 굿즈,<br><em>진짜 대세</em>일까?</h1>
+  <div class="swipe">넘겨서 확인하기 →</div>
+</section>
+
+<!-- 02 시장 성장 -->
+<section class="card stat">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">02 / 07</span></div>
+  <span class="tag">시장</span>
+  <svg class="icon"><use href="#i-trend"/></svg>
+  <div class="huge">+42<small>%</small></div>
+  <p class="copy">친환경 굿즈 시장,<br>1년 만에 이만큼 컸어요</p>
+  <p class="sub">친환경 굿즈 카테고리 · 전년 대비 성장률</p>
+</section>
+
+<!-- 03 구매 의향 -->
+<section class="card navy stat">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">03 / 07</span></div>
+  <span class="tag">설문</span>
+  <svg class="icon"><use href="#i-chat"/></svg>
+  <div class="huge">68<small>%</small></div>
+  <p class="copy">"친환경 라인이 있다면<br>우선 구매할래요"</p>
+  <p class="sub">펀코딩굿즈 SNS 설문 응답자 중</p>
+</section>
+
+<!-- 04 브랜드 공개 -->
+<section class="card reveal">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">04 / 07</span></div>
+  <span class="tag">그래서 준비했어요</span>
+  <svg class="icon lg"><use href="#i-leaf"/></svg>
+  <h2><span>ECO by</span>펀코딩굿즈</h2>
+  <p class="sub">펀코딩굿즈의 새로운 친환경 굿즈 라인</p>
+</section>
+
+<!-- 05 1차 라인업 -->
+<section class="card soft lineup">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">05 / 07</span></div>
+  <span class="tag">1차 라인업</span>
+  <h2>소재부터 친환경</h2>
+  <div class="items">
+    <div class="item"><svg class="icon"><use href="#i-sticker"/></svg><div><div class="k">재생 종이</div><div class="v">스티커</div></div></div>
+    <div class="item"><svg class="icon"><use href="#i-bag"/></svg><div><div class="k">유기농 면</div><div class="v">에코백</div></div></div>
+    <div class="item"><svg class="icon"><use href="#i-key"/></svg><div><div class="k">옥수수 전분</div><div class="v">키링</div></div></div>
+  </div>
+</section>
+
+<!-- 06 출시 -->
+<section class="card navy launch">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">06 / 07</span></div>
+  <span class="tag">출시</span>
+  <svg class="icon"><use href="#i-cal"/></svg>
+  <div class="huge">7<small>월</small></div>
+  <p class="copy">여름 시즌과 함께<br>찾아갑니다</p>
+</section>
+
+<!-- 07 한눈에 보기 -->
+<section class="card recap">
+  <div class="top"><span class="brand">ECO by 펀코딩굿즈</span><span class="num">07 / 07</span></div>
+  <h2>한눈에 보기</h2>
+  <div class="rows">
+    <div class="row"><div class="v">+42%</div><div class="k">친환경 굿즈 시장 성장</div></div>
+    <div class="row"><div class="v">68%</div><div class="k">"우선 구매할래요"</div></div>
+    <div class="row"><div class="v">3종</div><div class="k">스티커 · 에코백 · 키링</div></div>
+  </div>
+  <p class="end">7월, ECO by 펀코딩굿즈에서 만나요</p>
+</section>
+
+</body>
+</html>
